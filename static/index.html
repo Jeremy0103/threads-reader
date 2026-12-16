@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Threads 乾淨閱讀器</title>
+<meta name="description" content="不用註冊 Threads 帳號，乾淨讀公開貼文與留言。">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Threads 閱讀">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">Threads 乾淨閱讀器</a>
+  <div class="fontctl">
+    <button id="fontDown" aria-label="縮小字體">A−</button>
+    <button id="fontUp" aria-label="放大字體">A＋</button>
+  </div>
+</header>
+
+<main id="app">
+  <section id="view-home" class="view">
+    <div class="hero">
+      <h1>不用註冊帳號，<br>乾淨讀 Threads。</h1>
+      <p class="sub">貼上貼文連結、輸入 @帳號，或打關鍵字搜尋。伺服器端擷取公開內容，版面沒有登入視窗。</p>
+      <form id="searchForm" class="searchbox">
+        <input id="searchInput" type="text" inputmode="search" autocomplete="off"
+               placeholder="貼上連結、@帳號 或關鍵字">
+        <button type="submit">讀取</button>
+      </form>
+      <p class="hint">例：threads.com/@0857kate/post/Dgn-ZVfE_c9、@0857kate、台中手作課程</p>
+      <div id="wakeNote" class="wakenote" hidden>伺服器喚醒中，首次開啟約需 50 秒，請稍候…</div>
+    </div>
+
+    <section id="favSection" hidden>
+      <h2>收藏</h2>
+      <div id="favList" class="cardlist"></div>
+    </section>
+
+    <section id="recentSection" hidden>
+      <h2>最近閱讀</h2>
+      <div id="recentList" class="cardlist"></div>
+    </section>
+
+    <section class="installbox">
+      <h2>加到手機主畫面</h2>
+      <p>iPhone：用 Safari 開啟本頁 → 分享 →「加入主畫面」。Android：Chrome 選單 →「安裝應用程式」或「加到主畫面」。之後點圖示就能用，不必開 Muse。</p>
+      <button id="installBtn" hidden>安裝到主畫面</button>
+    </section>
+
+    <section class="limits">
+      <h2>誠實限制</h2>
+      <ul>
+        <li>只能讀公開帳號與公開貼文；私人帳號、已刪除貼文讀不到。</li>
+        <li>Threads 對未登入讀取有留言數量上限，留言多的貼文會標明實際擷取則數。</li>
+        <li>搜尋結果為 Threads 公開搜尋的第一批結果。</li>
+      </ul>
+    </section>
+  </section>
+
+  <section id="view-post" class="view" hidden>
+    <button class="back" data-back>← 返回</button>
+    <div id="postContent"></div>
+  </section>
+
+  <section id="view-profile" class="view" hidden>
+    <button class="back" data-back>← 返回</button>
+    <div id="profileContent"></div>
+  </section>
+
+  <section id="view-search" class="view" hidden>
+    <button class="back" data-back>← 返回</button>
+    <div id="searchContent"></div>
+  </section>
+
+  <div id="loading" class="loading" hidden>
+    <div class="spinner"></div>
+    <p id="loadingText">擷取中…</p>
+  </div>
+  <div id="errorBox" class="errorbox" hidden></div>
+</main>
+
+<footer class="footer">公開內容由伺服器端即時擷取自 Threads；本工具與 Meta 無關。</footer>
+<script src="/app.js"></script>
+</body>
+</html>
